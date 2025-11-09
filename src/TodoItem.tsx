@@ -1,15 +1,23 @@
 import {type Todo} from './App';
 type TodoItemProps = {
     todo: Todo;
+    onRemove: (id: number) => void;
+    onChecked: (id: number) => void;
 }
-export default function TodoItem({todo}: TodoItemProps) {
+export default function TodoItem({todo, onRemove, onChecked}: TodoItemProps) {
+    const HandleRemove = () => {
+        onRemove(todo.id);
+    }
+    const HandleChecked = () => {
+        onChecked(todo.id);
+    }
     return (
     <li>
-        <input type='checkbox'></input>
-        <span>
+        <input type='checkbox' onChange={HandleChecked} checked={todo.done}></input>
+        <span style={{textDecoration: todo.done? 'line-through' : 'none'}}>
             {todo.text}
         </span>
-        <button>삭제</button>
+        <button onClick={HandleRemove}>삭제</button>
     </li>
     );
 }

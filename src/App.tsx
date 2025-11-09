@@ -16,13 +16,21 @@ const handleAdd = (text: string) => {
 setTodos((prev) => [...prev, { id: nextId.current++,
 text, done: false }]);
 };
-
+const handleRemove = (id: number) => {
+  setTodos((prev) => prev.filter((todo) => todo.id !== id))
+};
+const handleChecked = (id: number) => {
+  setTodos((prev) => prev.map((todo) => todo.id === id ? {...todo, done: !todo.done} : todo))
+};
 
 return (
 <TodoTemplate>
 <h1>Todo List</h1>
 <TodoInsert onAdd={handleAdd} />
-<TodoList todos={todos} />
+<TodoList 
+todos={todos} 
+onRemove={handleRemove} 
+onChecked={handleChecked}/>
 </TodoTemplate>
 );
 }
