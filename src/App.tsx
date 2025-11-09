@@ -17,6 +17,7 @@ setTodos((prev) => [...prev, { id: nextId.current++,
 text, done: false }]);
 };
 
+
 return (
 <TodoTemplate>
 <h1>Todo List</h1>
