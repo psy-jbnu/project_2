@@ -20,7 +20,7 @@ text, done: false }]);
 return (
 <TodoTemplate>
 <h1>Todo List</h1>
-<TodoInsert />
+<TodoInsert onAdd={handleAdd} />
 <TodoList todos={todos} />
 </TodoTemplate>
 );
