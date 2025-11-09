@@ -1,0 +1,53 @@
+# 워크플로우의 이름
+name: Deploy Vite Project to GitHub Pages
+
+on:
+  # 'main' 브랜치에 push 이벤트가 발생할 때마다 실행
+  push:
+    branches: [ "main" ]
+  
+  # (선택 사항) GitHub Actions 탭에서 수동으로 실행할 수도 있게 함
+  workflow_dispatch:
+
+# GITHUB_TOKEN에 대한 권한 설정
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  # 'build' 작업
+  build:
+    runs-on: ubuntu-latest # 작업이 실행될 환경
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4 # 코드를 체크아웃
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4 # Node.js 환경 설정
+        with:
+          node-version: '20' # Node.js 버전
+          cache: 'npm' # npm 캐시 사용
+
+      - name: Install dependencies
+        run: npm install # 의존성 설치
+
+      - name: Build project
+        run: npm run build # 'vite.config.ts'의 'base' 설정이 여기서 사용됨
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3 # 빌드 결과물(dist 폴더)을 업로드
+        with:
+          path: ./dist # Vite의 기본 빌드 출력 폴더
+
+  # 'deploy' 작업 (build 작업이 성공해야 실행됨)
+  deploy:
+    needs: build # 'build' 작업이 선행되어야 함
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }} # 배포된 URL을 출력
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4 # GitHub Pages에 배포
